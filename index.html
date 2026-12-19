@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Worse than a Scum</title>
+<style>
+:root{--bg:#07060b;--fg:#f2eefb;--muted:#a9a2c0;--accent:#b49cff;--line:rgba(255,255,255,.14);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);height:100%;margin:0}
+body{color:var(--fg);font-family:var(--sans);padding:8vh max(20px,env(safe-area-inset-right,0px)) 8vh max(20px,env(safe-area-inset-left,0px));background:radial-gradient(90% 60% at 50% -10%,#1d1438 0%,var(--bg) 65%) no-repeat}
+main{max-width:520px;margin:0 auto;display:grid;gap:20px}
+.kicker{margin:0;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.08;text-wrap:balance}
+p{margin:0;color:var(--muted);line-height:1.6}
+button.go{appearance:none;font:inherit;text-align:left;cursor:pointer;width:100%;display:grid;gap:4px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--fg)}
+button.go b{font-size:1.05rem}button.go span{color:var(--muted);font-size:.9rem}
+button.go.main{background:var(--accent);color:#0b0a10;border-color:transparent}button.go.main span{color:#2b2150}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+small{color:#7d769a;line-height:1.5}
+#viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vbar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.vbar button{appearance:none;font:inherit;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg)}
+.vbar span{color:var(--muted);font-size:.9rem}
+#viewer iframe{flex:1;min-height:0;width:100%;border:0;background:#000}
+</style>
+</head>
+<body>
+<main id="home">
+  <p class="kicker">A small interruption</p>
+  <h1>Interactive apology, ready to try</h1>
+  <p>Open the experience exactly as your friend would see it, or open the Studio to change every word, preview it and create your link.</p>
+  <button type="button" class="go main" data-src="experience.html" data-title="The experience"><b>Try the experience</b><span>Intro, questions, reveal and letter</span></button>
+  <button type="button" class="go" data-src="studio.html" data-title="Studio"><b>Open the Studio</b><span>Edit questions, twist, letter, theme and sound</span></button>
+  <small>Nothing you choose is saved or sent anywhere. Studio drafts stay in this browser.</small>
+</main>
+<div id="viewer" hidden>
+  <div class="vbar"><button type="button" id="close">← Back</button><span id="vt"></span></div>
+  <iframe id="vf" title="Preview"></iframe>
+</div>
+<script>
+(function () {
+  'use strict';
+  var viewer = document.getElementById('viewer');
+  var frame = document.getElementById('vf');
+  var title = document.getElementById('vt');
+
+  function openPage(button) {
+    var page = button.getAttribute('data-src');
+    title.textContent = button.getAttribute('data-title');
+
+    // Critical fix: the recipient experience must receive the parent's #c= settings.
+    // URL fragments are not inherited by an iframe automatically.
+    frame.src = page + (page === 'experience.html' ? window.location.hash : '');
+
+    viewer.hidden = false;
+    document.getElementById('home').style.visibility = 'hidden';
+  }
+
+  document.querySelectorAll('button.go').forEach(function (button) {
+    button.addEventListener('click', function () { openPage(button); });
+  });
+
+  document.getElementById('close').addEventListener('click', function () {
+    viewer.hidden = true;
+    frame.removeAttribute('src');
+    document.getElementById('home').style.visibility = '';
+  });
+
+  // A shared link containing #c= opens straight into the customised experience.
+  if (/(?:^|[#&])c=/.test(window.location.hash)) {
+    openPage(document.querySelector('button.go[data-src="experience.html"]'));
+  }
+})();
+</script>
+</body>
+</html>

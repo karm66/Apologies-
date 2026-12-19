@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060b">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>A Small Interruption</title>
+<meta name="description" content="Something I wanted to show you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A small interruption">
+<meta property="og:description" content="Something I wanted to show you.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <i class="dawn-light"></i>
+  <i class="glow" id="glow"></i>
+  <i class="grain"></i>
+  <i class="vignette"></i>
+</div>
+
+<header class="bar" id="bar">
+  <button type="button" class="icon-btn" id="back" aria-label="Go back">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></div>
+</header>
+
+<button type="button" class="icon-btn sound-btn" id="sound" aria-label="Sound on or off" hidden>
+  <svg class="ic-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<main id="stage">
+
+  <!-- 1 · Introduction -->
+  <section class="screen" id="s-intro" aria-label="Introduction">
+    <div class="wrap center">
+      <p class="kicker" id="i-kicker"></p>
+      <h1 class="display" id="i-headline" tabindex="-1"></h1>
+      <div class="lede" id="i-text"></div>
+      <button type="button" class="btn primary pulse" id="i-go"></button>
+      <p class="fine">Nothing you choose here is saved or sent anywhere.</p>
+      <p class="hint" id="i-hint">No rush.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Questions -->
+  <section class="screen" id="s-q" aria-label="Questions">
+    <div class="wrap">
+      <p class="qnum" id="q-num"></p>
+      <h2 class="qtext" id="q-text" tabindex="-1"></h2>
+      <div class="options" id="q-options" role="group" aria-labelledby="q-text"></div>
+      <p class="whisper" id="q-whisper" aria-live="polite"></p>
+      <button type="button" class="btn ghost" id="q-next" hidden>Next →</button>
+    </div>
+  </section>
+
+  <!-- 3a · "Analysis" -->
+  <section class="screen" id="s-analysis" aria-label="Analysis">
+    <div class="wrap">
+      <p class="mono-label" id="a-title"></p>
+      <div class="console" id="a-lines" aria-live="polite"></div>
+      <div class="meter" aria-hidden="true"><i id="a-meter"></i></div>
+    </div>
+  </section>
+
+  <!-- 3b · The twist -->
+  <section class="screen" id="s-twist" aria-label="The reveal">
+    <div class="wrap center">
+      <div class="scene" id="t-scene" aria-live="polite"></div>
+      <button type="button" class="btn primary" id="t-go" hidden></button>
+      <p class="hint show" id="t-skip">tap to move faster</p>
+    </div>
+  </section>
+
+  <!-- 4 · The letter -->
+  <section class="screen" id="s-letter" aria-label="The letter">
+    <div class="wrap">
+      <article class="letter" id="l-card">
+        <p class="greet rv" id="l-greet"></p>
+        <div id="l-body"></div>
+        <p class="closing rv" id="l-closing"></p>
+        <p class="sig rv" id="l-sig"></p>
+      </article>
+      <blockquote class="final-note rv" id="l-final"></blockquote>
+      <div class="actions rv" id="l-actions">
+        <a class="btn primary" id="l-reply" hidden rel="noopener noreferrer"></a>
+        <button type="button" class="btn ghost" id="l-again">Start over</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<noscript><p class="noscript">This little experience needs JavaScript switched on to run.</p></noscript>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/experience.js"></script>
+</body>
+</html>

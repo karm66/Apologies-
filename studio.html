@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio · A Small Interruption</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+
+<header class="sbar">
+  <div class="brand"><b>A Small Interruption</b><span>Studio</span></div>
+  <span class="saved" id="saved" role="status" aria-live="polite">Saved on this device</span>
+  <div class="sbar-actions">
+    <button type="button" class="btn small" id="btn-preview">Preview</button>
+    <button type="button" class="btn small primary" id="btn-share">Share</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="editor" id="editor">
+    <section class="welcome">
+      <h1>Make it yours</h1>
+      <p>Everything the recipient sees can be changed here — no coding needed. Your edits save automatically on <strong>this device only</strong>. When you're happy, open <em>Share</em> to get a private link to send.</p>
+    </section>
+    <div id="sections"></div>
+    <p class="foot">This page is only for you. It isn't linked from the experience, and your drafts never leave this browser.</p>
+  </main>
+
+  <aside class="pv-aside" id="pv-aside" aria-label="Live preview">
+    <div class="pv-tabs" id="pv-tabs-a"></div>
+    <div class="device-box" id="device-box">
+      <div class="device"><iframe id="pv-frame-a" title="Live preview of the experience"></iframe></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Preview overlay (phones, tablets, narrow windows) -->
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="overlay-top">
+    <div class="pv-tabs" id="pv-tabs-o"></div>
+    <button type="button" class="btn small" id="ov-close">Close</button>
+  </div>
+  <div class="overlay-body"><iframe id="pv-frame-o" title="Full-screen preview of the experience"></iframe></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>
